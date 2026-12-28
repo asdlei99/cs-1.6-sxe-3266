@@ -1,0 +1,13 @@
+name: build
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - run: msbuild hack.sln /p:Configuration=Release /p:Platform=Win32
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hack
+          path: Release/hack.dll
