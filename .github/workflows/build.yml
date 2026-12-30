@@ -1,0 +1,34 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2019
+    
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Setup MSBuild
+      uses: microsoft/setup-msbuild@v1.3
+      with:
+        vs-version: '16.*'
+
+    - name: Build Solution
+      run: |
+        msbuild hack.sln /p:Configuration=Release /p:Platform=Win32 /m
+
+    - name: Upload hack.dll
+      uses: actions/upload-artifact@v4
+      with:
+        name: hack-dll
+        path: hack/hack.dll
+
+    - name: Upload loader.exe
+      uses: actions/upload-artifact@v4
+      with:
+        name: loader-exe
+        path: loader/**/*.exe
